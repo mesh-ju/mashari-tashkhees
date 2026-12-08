@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0E2A23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --pine:#0E2A23;      /* ink */
@@ -19,33 +19,47 @@
   --gold:#F2B705;      /* action */
   --gold-dark:#C99600;
   --alert:#B4361F;
-  --display:"Alexandria",system-ui,sans-serif;
+  --display:"Readex Pro",system-ui,sans-serif;
   --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow-x:hidden}
 body{font-family:var(--body);background:var(--mist);color:var(--pine);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
 .shell{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
-.brand{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--moss)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;color:var(--moss);text-align:center}
 .brand b{font-family:var(--display);font-weight:700;color:var(--pine);font-size:16px}
 
-/* ---------- intro ---------- */
-.intro{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0 8px}
-.funnel{font-family:var(--display);font-weight:800;line-height:1;color:var(--pine);margin-bottom:26px}
-.funnel span{display:block;letter-spacing:-.01em}
-.funnel .f1{font-size:clamp(64px,19vw,104px)}
-.funnel .f2{font-size:clamp(40px,11vw,62px);color:#2F4F46;margin-top:6px}
-.funnel .f3{font-size:clamp(24px,6.6vw,36px);color:var(--moss);margin-top:8px}
-.funnel .f4{font-size:16px;color:var(--moss);margin-top:10px;font-weight:700}
-.funnel .f4::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-start:8px;vertical-align:middle}
-.lead{font-size:20px;line-height:1.65;max-width:30ch;margin-bottom:22px}
-.terms{border-top:1.5px solid var(--pine);margin-bottom:28px}
-.terms div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.terms dt{font-weight:600;min-width:74px}
-.terms dd{color:#2F4F46}
+/* ---------- background ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(520px 380px at 50% 18%,rgba(242,183,5,.22),transparent 70%),
+   radial-gradient(circle at 1px 1px,rgba(14,42,35,.10) 1px,transparent 1.2px) 0 0/22px 22px;
+  animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{from{background-position:center,0 0}to{background-position:center,11px 11px}}
 
+/* ---------- intro ---------- */
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 0 8px}
+.funnel{font-family:var(--display);font-weight:700;line-height:1.15;color:var(--pine);margin-bottom:28px}
+.funnel span{display:block;opacity:0;animation:drop .7s cubic-bezier(.2,.8,.2,1) forwards}
+.funnel .f1{font-size:clamp(60px,17vw,96px);animation-delay:.05s}
+.funnel .f2{font-size:clamp(38px,10.5vw,58px);color:#2F4F46;animation-delay:.28s}
+.funnel .f3{font-size:clamp(24px,6.6vw,34px);color:var(--moss);animation-delay:.5s}
+.funnel .f4{font-size:18px;margin-top:10px;animation-delay:.72s}
+.funnel .f4 em{font-style:normal;position:relative;display:inline-block;padding:2px 14px;z-index:0}
+.funnel .f4 em::before{content:"";position:absolute;inset:0;background:var(--gold);border-radius:999px;z-index:-1;transform:scaleX(0);transform-origin:right;animation:wipe .5s ease-out 1.15s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+.lead{font-size:20px;line-height:1.75;max-width:30ch;margin-bottom:24px;opacity:0;animation:fade .6s ease 1s forwards}
+.lead mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 58%,rgba(242,183,5,.55) 58%);color:inherit;padding:0 2px}
+@keyframes fade{to{opacity:1}}
+.terms{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px;opacity:0;animation:fade .6s ease 1.25s forwards}
+.terms div{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:14px 10px;backdrop-filter:blur(4px)}
+.terms dt{font-family:var(--display);font-weight:600;font-size:14px;color:var(--moss);margin-bottom:4px}
+.terms dd{font-size:14.5px;line-height:1.55;color:var(--pine)}
+.intro .btn,.intro .note{opacity:0;animation:fade .6s ease 1.45s forwards}
+@media (max-width:420px){.terms{grid-template-columns:1fr;gap:0;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-bottom:22px}.terms div{background:none;border:0;border-radius:0;padding:9px 0;display:flex;gap:8px;justify-content:center;align-items:baseline}.terms div+div{border-top:1px solid var(--line)}.terms dt{margin:0;white-space:nowrap}.terms dd{font-size:14px}.funnel{margin-bottom:20px}.funnel .f1{font-size:56px}.funnel .f2{font-size:36px}.funnel .f3{font-size:24px}.lead{font-size:18px;margin-bottom:18px}.intro{padding-top:14px}}
 /* ---------- buttons ---------- */
-.btn{appearance:none;border:0;font:inherit;font-family:var(--display);font-weight:700;font-size:18px;cursor:pointer;border-radius:999px;padding:17px 28px;background:var(--gold);color:var(--pine);width:100%;transition:background .15s,transform .1s}
+.btn{appearance:none;border:0;font:inherit;font-family:var(--display);font-weight:600;box-shadow:0 8px 24px -10px rgba(201,150,0,.7);font-size:18px;cursor:pointer;border-radius:999px;padding:17px 28px;background:var(--gold);color:var(--pine);width:100%;transition:background .15s,transform .1s}
 .btn:hover{background:#FFC61A}
 .btn:active{transform:scale(.985)}
 .btn:focus-visible,.back:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
@@ -61,15 +75,15 @@ input:focus,textarea:focus{outline:none;border-bottom:3px solid var(--gold-dark)
 .bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .35s ease}
 .count{font-size:14px;color:var(--moss);min-width:44px;text-align:left;font-variant-numeric:tabular-nums}
 
-.step{display:none;flex:1;flex-direction:column;justify-content:center;padding:36px 0 20px}
+.step{display:none;flex:1;flex-direction:column;justify-content:center;text-align:center;padding:36px 0 20px}
 .step.on{display:flex;animation:in .32s ease both}
 @keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.q{font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.35;margin-bottom:10px}
+.q{font-family:var(--display);font-weight:600;font-size:clamp(26px,7vw,34px);line-height:1.35;margin-bottom:10px}
 .help{color:var(--moss);font-size:15.5px;margin-bottom:22px}
-input,textarea{width:100%;font:inherit;font-size:20px;color:var(--pine);background:transparent;border:0;border-bottom:2px solid var(--pine);padding:10px 2px;border-radius:0}
+input,textarea{width:100%;text-align:center;font:inherit;font-size:20px;color:var(--pine);background:transparent;border:0;border-bottom:2px solid var(--pine);padding:10px 2px;border-radius:0}
 textarea{min-height:120px;resize:vertical;line-height:1.6;font-size:18px}
 input::placeholder,textarea::placeholder{color:#9AB0A8}
-input[type=url],input[type=tel]{direction:ltr;text-align:right}
+input[type=url],input[type=tel]{direction:ltr;text-align:center}
 .choice{display:flex;gap:10px;margin-bottom:18px}
 .choice label{flex:1;cursor:pointer}
 .choice input{position:absolute;opacity:0;width:1px;height:1px}
@@ -77,14 +91,14 @@ input[type=url],input[type=tel]{direction:ltr;text-align:right}
 .choice input:checked+span{background:var(--pine);color:var(--mist)}
 .choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input[type=email]{direction:ltr;text-align:right}
+input[type=email]{direction:ltr;text-align:center}
 .err{color:var(--alert);font-size:14.5px;margin-top:10px;min-height:22px}
 .actions{margin-top:26px}
 .kbd{font-size:13px;color:var(--moss);margin-top:10px;text-align:center}
 
 /* ---------- done ---------- */
-.done{display:none;flex:1;flex-direction:column;justify-content:center;padding:40px 0}
-.done h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vw,58px);line-height:1.1;margin-bottom:14px}
+.done{display:none;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 0}
+.done h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,11vw,58px);line-height:1.1;margin-bottom:14px}
 .done p{font-size:19px;max-width:32ch}
 .done .mark{width:56px;height:56px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin-bottom:22px}
 
@@ -114,13 +128,13 @@ body:not(.js) .submit-plain{display:block}
       <span class="f1">مشاهدات</span>
       <span class="f2">زيارات</span>
       <span class="f3">رسائل</span>
-      <span class="f4">عملاء</span>
+      <span class="f4"><em>عملاء</em></span>
     </h1>
-    <p class="lead">مشاهداتك عالية والعملاء قليلين؟ أشخّص محتوى حسابك مجاناً، وأقولك وين الناس يوقفون قبل ما يشترون منك.</p>
+    <p class="lead">مشاهداتك عالية والعملاء قليلين؟ أشخّص محتوى حسابك مجاناً، وأقولك <mark>وين الناس يوقفون</mark> قبل ما يشترون منك.</p>
     <dl class="terms">
-      <div><dt>تستلم</dt><dd>صفحة فيها ٣ أشياء توقف البيع في محتواك، وبأي ترتيب تصلّحها</dd></div>
+      <div><dt>تستلم</dt><dd>٣ أشياء توقف البيع في محتواك، وترتيب إصلاحها</dd></div>
       <div><dt>المدة</dt><dd>خلال ٥ أيام من قبول طلبك</dd></div>
-      <div><dt>المقابل</dt><dd>ملاحظاتك بعد ما تطبّق. أبني دراسات حالة، وآخذ ٣ كوتشز فقط</dd></div>
+      <div><dt>المقابل</dt><dd>ملاحظاتك بعد التطبيق. ٣ كوتشز فقط</dd></div>
     </dl>
     <button class="btn" type="button" id="start">ابدأ الطلب</button>
     <p class="note">٦ أسئلة قصيرة، تقريباً دقيقتين</p>
